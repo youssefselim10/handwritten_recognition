@@ -1,0 +1,13 @@
+# Data and large files
+data/raw/
+data/cache/
+*.pt
+*.pth
+*.ckpt
+checkpoints/*
+!checkpoints/.gitkeep
+
+# Misc
+.ipynb_checkpoints/
+wandb/
+.env
