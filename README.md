@@ -10,10 +10,20 @@
   4. [Mohamed ahmed mahfouz] - [202303580]
   5. [Hassan Ahmed Mohamed] - [202303520]
 
-## 2. Task Description & Best Result
-End-to-end Deep Learning system for recognizing handwritten English text lines using the IAM Handwriting Database (`Teklia/IAM-line`).
-- **Best Model:** [To be updated after experiments]
-- **Best Test CER / WER:** [To be updated]
+## 2. Task Description & Best Results
+- **Task:** Offline Handwritten Text Recognition (transcribing grayscale images of handwritten English text lines into digital character sequences without pre-segmented characters).
+- **Dataset:** Writer-independent `Teklia/IAM-line` (`6,482` training, `976` validation, `2,915` test lines; 80-token character vocabulary).
+- **Evaluation Protocol:** All models are evaluated on the exact same test split across **3 random seeds (`42, 123, 2026`)** using greedy CTC/sequence decoding and unified `jiwer` metrics (**Mean ± SD**):
+
+| Model Family | Parameters | Model Size | Val CER (%) | Test CER (%) | Test WER (%) | Inference Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SimpleCNNBaseline** | 1,663,824 | 6.36 MB | 21.84% ± 0.16% | 26.88% ± 0.53% | 68.80% ± 0.80% | 1.98 ± 0.08 ms |
+| **CRNN (BiLSTM-256)** | 5,337,296 | 20.38 MB | 6.67% ± 0.14% | **10.07% ± 0.08%** | **32.10% ± 0.39%** | 4.04 ± 0.11 ms |
+| **TrOCR (Fine-Tuned)** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| **Enhanced Model** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+
+*(Checkpoints download link: [https://drive.google.com/drive/folders/1j2_Srpt8YO5cVlNnt_HKsV_smjm1No5f?usp=drive_link])*
+
 
 ## 3. Environment Setup
 ```bash
@@ -30,10 +40,14 @@ python data/download_and_preprocess.py
 ## 5. Training Commands
 ```bash
 # Baseline Model
-python src/train.py --config configs/baseline.yaml --seed 42
+python src/train.py --seed 42 --epochs 15 --eval_test
+python src/train.py --seed 123 --epochs 15 --eval_test
+python src/train.py --seed 2026 --epochs 15 --eval_test
 
 # Classic Model (CRNN)
-python src/train.py --config configs/crnn.yaml --seed 42
+python src/train_crnn.py --seed 42 --hidden_size 256 --lr 1e-3 --epochs 20 --eval_test
+python src/train_crnn.py --seed 123 --hidden_size 256 --lr 1e-3 --epochs 20 --eval_test
+python src/train_crnn.py --seed 2026 --hidden_size 256 --lr 1e-3 --epochs 20 --eval_test
 
 # Modern Model (TrOCR)
 python src/train.py --config configs/trocr.yaml --seed 42
@@ -44,7 +58,7 @@ python src/train.py --config configs/advanced.yaml --seed 42
 
 ## 6. Evaluation Command
 ```bash
-python src/evaluate.py --checkpoint <PATH_TO_CHECKPOINT> --split test
+python src/evaluate.py 
 ```
 
 ## 7. Live Demo Command
@@ -53,10 +67,13 @@ python demo/app.py
 ```
 
 ## 8. Hardware & Expected Runtimes
-- **Hardware:** [e.g., NVIDIA Tesla T4 GPU (16GB VRAM) on Kaggle/Colab]
-- **Expected Runtimes:** [To be updated]
+All training and latency benchmarks were executed on Google Colab (NVIDIA Tesla T4 GPU, 16 GB VRAM):
+- Dataset Download & Charset Build: ~1–2 minutes
+- SimpleCNNBaseline (15 epochs): ~2.3 minutes (138.80 ± 2.41 s) per seed | Inference: 1.98 ± 0.08 ms/sample
+- CRNN BiLSTM-256 (20 epochs): ~26.5 minutes (1588.88 ± 15.54 s) per seed | Inference: 4.04 ± 0.11 ms/sample
+- TrOCR Fine-Tuning: ~20–30 minutes per seed (to be updated upon completion)
 
 ## 9. Checkpoints & Credits
-- **Pretrained Checkpoints (Google Drive):** [Paste Shared Google Drive Link Here]
-- **Dataset:** IAM Handwriting Database (`Teklia/IAM-line` on Hugging Face)
-- **Credits:** Hugging Face Transformers, PyTorch, and JiWER libraries.
+- Dataset: Teklia/IAM-line hosted on Hugging Face Hub, derived from the IAM Handwriting Database (U.-V. Marti and H. Bunke, The IAM-database: an English sentence database for offline handwriting recognition, IJDAR 2002).
+- Evaluation Metrics: jiwer Python library for standardized Levenshtein-based CER and WER calculation.
+- Libraries & Pretrained Backbones: PyTorch & Torchvision, Hugging Face datasets and transformers (microsoft/trocr-base-handwritten), and Gradio for the interactive demo.
