@@ -1,0 +1,28 @@
+{
+  "model": "CRNN",
+  "seed": 42,
+  "hidden_size": 256,
+  "lr": 0.0005,
+  "epochs": 20,
+  "batch_size": 32,
+  "parameters": 5337296,
+  "model_size_mb": 20.38,
+  "training_time_sec": 1587.03,
+  "hardware": "Tesla T4",
+  "best_val_metrics": {
+    "CER (%)": 6.88,
+    "WER (%)": 24.57,
+    "per_class_recall (%)": {
+      "uppercase": 80.48,
+      "lowercase": 94.65,
+      "digits": 62.12,
+      "punctuation": 90.26
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 10.12,
+      "medium (30-50 chars)": 6.62,
+      "long (>50 chars)": 7.28
+    },
+    "inference_time_ms_per_sample": 4.21
+  }
+}

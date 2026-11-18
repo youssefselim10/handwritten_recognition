@@ -1,0 +1,44 @@
+{
+  "model": "CRNN",
+  "seed": 42,
+  "hidden_size": 256,
+  "lr": 0.001,
+  "epochs": 20,
+  "batch_size": 32,
+  "parameters": 5337296,
+  "model_size_mb": 20.38,
+  "training_time_sec": 1567.83,
+  "hardware": "Tesla T4",
+  "best_val_metrics": {
+    "CER (%)": 6.65,
+    "WER (%)": 23.94,
+    "per_class_recall (%)": {
+      "uppercase": 80.31,
+      "lowercase": 94.63,
+      "digits": 64.39,
+      "punctuation": 90.38
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 9.43,
+      "medium (30-50 chars)": 6.46,
+      "long (>50 chars)": 6.98
+    },
+    "inference_time_ms_per_sample": 4.0
+  },
+  "test_metrics": {
+    "CER (%)": 10.12,
+    "WER (%)": 32.63,
+    "per_class_recall (%)": {
+      "uppercase": 75.88,
+      "lowercase": 91.94,
+      "digits": 65.43,
+      "punctuation": 83.8
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 12.53,
+      "medium (30-50 chars)": 9.65,
+      "long (>50 chars)": 10.66
+    },
+    "inference_time_ms_per_sample": 3.93
+  }
+}

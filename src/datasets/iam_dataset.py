@@ -1,9 +1,17 @@
+import os
+import sys
 import json
 import torch
 from torch.utils.data import Dataset
 import torchvision.transforms as T
 import torchvision.transforms.functional as TF
 from PIL import Image
+
+# Prevent local src/datasets folder from shadowing Hugging Face 'datasets' library
+_src_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _src_dir in sys.path:
+    sys.path.remove(_src_dir)
+
 from datasets import load_dataset
 
 
