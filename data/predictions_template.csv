@@ -1,0 +1,2 @@
+model,sample_id,reference,prediction,writer_id,split
+CRNN,example_001,"the quick brown fox","the quick brown fox",writer_01,test
