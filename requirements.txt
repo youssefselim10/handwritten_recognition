@@ -1,14 +1,36 @@
-torch>=2.0.0
-torchvision>=0.15.0
-datasets>=2.14.0
-transformers>=4.35.0
-accelerate>=0.24.0
-jiwer>=3.0.3
-albumentations>=1.3.1
+# ===========================================================================
+# Core deep-learning framework — TensorFlow 2.x / Keras
+# (baseline, advanced/Enhanced-HTR, TrOCR, and the live demo all run on TF)
+# ===========================================================================
+tensorflow>=2.13.0
+
+# ---------------------------------------------------------------------------
+# Image & numeric data handling
+# ---------------------------------------------------------------------------
+opencv-python>=4.8.0
 Pillow>=10.0.0
 numpy>=1.24.0
 pandas>=2.0.0
+
+# ---------------------------------------------------------------------------
+# Dataset + pretrained-backbone interoperability (Hugging Face)
+# ---------------------------------------------------------------------------
+datasets>=2.14.0
+transformers>=4.35.0
+
+# ---------------------------------------------------------------------------
+# Evaluation, demo and utilities
+# ---------------------------------------------------------------------------
+jiwer>=3.0.3
+gradio>=4.0.0
 matplotlib>=3.7.0
 scikit-learn>=1.3.0
 tqdm>=4.66.0
-gradio>=4.0.0
+
+# ---------------------------------------------------------------------------
+# Legacy PyTorch CRNN trainer (src/train_crnn.py, src/datasets/iam_dataset.py).
+# Kept so the classic-CRNN path keeps running; NOT required for the TensorFlow
+# models (baseline / advanced / trocr) or the demo.
+# ---------------------------------------------------------------------------
+torch>=2.0.0
+torchvision>=0.15.0
