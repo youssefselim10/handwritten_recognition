@@ -13,12 +13,13 @@
 ## 2. Task Description & Best Results
 - **Task:** Offline Handwritten Text Recognition (transcribing grayscale images of handwritten English text lines into digital character sequences without pre-segmented characters).
 - **Dataset:** Writer-independent `Teklia/IAM-line` (`6,482` training, `976` validation, `2,915` test lines; 80-token character vocabulary).
-- **Evaluation Protocol:** All models are evaluated on the exact same test split across **3 random seeds (`42, 123, 2026`)** using greedy CTC/sequence decoding and unified `jiwer` metrics (**Mean ± SD**):
+- **Evaluation Protocol:** All models are evaluated on the exact same test split across **3 random seeds (`42, 123, 2026`)** using unified `jiwer` metrics (**Mean ± SD**):
 
 | Model Family | Parameters | Model Size | Val CER (%) | Test CER (%) | Test WER (%) | Inference Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SimpleCNNBaseline** | 1,663,824 | 6.36 MB | 21.84% ± 0.16% | 26.88% ± 0.53% | 68.80% ± 0.80% | 1.98 ± 0.08 ms |
-| **CRNN (BiLSTM-256)** | 5,337,296 | 20.38 MB | 6.67% ± 0.14% | **10.07% ± 0.08%** | **32.10% ± 0.39%** | 4.04 ± 0.11 ms |
+| **SimpleCNNBaseline (TF)** | 1,573,264 | 6.00 MB | — | 24.50% ± 2.16% | 66.03% ± 4.45% | 3.48 ± 0.01 ms |
+| **TF-CRNN (3x BiLSTM-256, Greedy)** | 10,039,696 | 38.40 MB | 5.58% ± 0.04% | 8.18% ± 0.05% | 26.96% ± 0.15% | 7.97 ± 0.03 ms |
+| **TF-CRNN (3x BiLSTM-256, Beam-10)** *(Current Best)* | 10,039,696 | 38.40 MB | 5.58% ± 0.04% | **8.06% ± 0.04%** | **26.58% ± 0.15%** | 38.94 ± 0.54 ms |
 | **TrOCR (Fine-Tuned)** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
 | **Enhanced Model** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
 
