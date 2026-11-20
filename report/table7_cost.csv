@@ -1,0 +1,6 @@
+﻿Model / configuration,Runs,Parameters,Model size (MB),"Training time (sec, mean ± SD)","Inference (ms/sample, mean ± SD)",Peak GPU memory (MB),Hardware,Seeds
+"CRNN (hidden=128, lr=0.001, batch=32)",1,3215568,12.29,1397.61 ± 0.00,3.54 ± 0.00,,Tesla T4,42
+"CRNN (hidden=256, lr=0.0005, batch=32)",1,5337296,20.38,1587.03 ± 0.00,4.21 ± 0.00,,Tesla T4,42
+"CRNN (hidden=256, lr=0.001, batch=32)",3,5337296,20.38,1588.88 ± 15.54,4.04 ± 0.11,,Tesla T4,"123, 2026, 42"
+"TrOCR-Pretrained (lr=5e-05, batch=16)",3,28421968,108.42,1851.92 ± 14.81,46.23 ± 0.21,,Tesla T4,"123, 2026, 42"
+"TrOCR-Scratch (lr=0.0003, batch=16)",3,28421968,108.42,2686.63 ± 22.59,45.23 ± 0.12,,Tesla T4,"123, 2026, 42"

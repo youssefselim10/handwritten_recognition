@@ -1,0 +1,5 @@
+# Alias configuration for TrOCR default (Pretrained)
+model_name: "TrOCR"
+mode: "pretrained"
+framework: "TensorFlow"
+config: "configs/trocr_pretrained.yaml"

@@ -1,0 +1,28 @@
+# Configuration for Modern Model: TrOCR Fine-Tuned (Pretrained)
+model_name: "TrOCR"
+mode: "pretrained"
+framework: "TensorFlow"
+seed: 42
+
+architecture:
+  encoder: "ViT (Patch-16, Pre-LayerNorm)"
+  decoder: "Autoregressive Causal Transformer"
+  embed_dim: 256
+  enc_layers: 6
+  dec_layers: 6
+  num_heads: 8
+  mlp_dim: 1024
+  img_size: [64, 1024]
+  patch_size: [16, 16]
+  max_seq_len: 128
+
+training:
+  epochs: 15
+  batch_size: 16
+  optimizer: "AdamW"
+  lr: 0.00005
+  weight_decay: 0.0001
+  lr_schedule: "CosineDecay"
+  warmup_ratio: 0.1
+  gradient_clip_norm: 1.0
+  loss: "Masked Cross-Entropy"

@@ -1,0 +1,17 @@
+model,sample_id,writer_id,reference,prediction,cer_percent,wer_percent,substitutions,deletions,insertions
+TrOCR-Pretrained,test_00000,,A MOVE to stop Mr. Gaitskell from,A MOVE to stop Mr. Gaitskell from,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00001,,nominating any more Labour life Peers,nominating any more Labour life Peers,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00002,,is to be made at a meeting of Labour,is to be made at a meeting of Labour,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00003,,M.P.s tomorrow. Mr. Michael Foot has,M.P.s tomorrow. Mr. Michael Foot has,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00004,,put down a resolution on the subject,put down a resolution on the subject,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00005,,and he is to be backed by Mr. Will,and he is to be backed by Mr. Will,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00006,,"Griffiths, M.P. for Manchester Exchange.","Griffiths, M.P. for Manchester Exchange.",0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00007,,The resolution urges that no further,The resolution urges that no further,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00008,,recommendations should be made by the,recommendations should be made by the,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00009,,leader of the Parliamentary Party for,leader of the Parliamentary Party for,0.0,0.0,0,0,0
+TrOCR-Pretrained,test_00010,,the creation of hereditary or life peers.,the creation of hereditary or life peers.,0.0,0.0,0,0,0
+TrOCR-Scratch,test_00000,,A MOVE to stop Mr. Gaitskell from,A MOVE to stop Mr. Gaitskel from,3.03,14.286,0,1,0
+TrOCR-Scratch,test_00001,,nominating any more Labour life Peers,nommating any more Labur life Pees,10.811,50.0,2,2,0
+TrOCR-Scratch,test_00002,,is to be made at a meeting of Labour,is to be made at a meting of Labur,5.556,22.222,0,2,0
+TrOCR-Scratch,test_00003,,M.P.s tomorrow. Mr. Michael Foot has,M.P.s tommorow. Mr. Micheal Foot hs,13.889,50.0,0,3,2
+TrOCR-Scratch,test_00004,,put down a resolution on the subject,put down a resolutin on the subjct,5.556,28.571,0,2,0

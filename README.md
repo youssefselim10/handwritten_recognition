@@ -17,10 +17,11 @@
 
 | Model Family | Parameters | Model Size | Val CER (%) | Test CER (%) | Test WER (%) | Inference Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SimpleCNNBaseline (TF)** | 1,573,264 | 6.00 MB | — | 24.50% ± 2.16% | 66.03% ± 4.45% | 3.48 ± 0.01 ms |
+| **SimpleCNNBaseline (TF)** | 1,573,264 | 6.00 MB | 18.94% ± 0.85% | 24.50% ± 2.16% | 66.03% ± 4.45% | 3.48 ± 0.01 ms |
 | **TF-CRNN (3x BiLSTM-256, Greedy)** | 10,039,696 | 38.40 MB | 5.58% ± 0.04% | 8.18% ± 0.05% | 26.96% ± 0.15% | 7.97 ± 0.03 ms |
-| **TF-CRNN (3x BiLSTM-256, Beam-10)** *(Current Best)* | 10,039,696 | 38.40 MB | 5.58% ± 0.04% | **8.06% ± 0.04%** | **26.58% ± 0.15%** | 38.94 ± 0.54 ms |
-| **TrOCR (Fine-Tuned)** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| **TF-CRNN (3x BiLSTM-256, Beam-10)** | 10,039,696 | 38.40 MB | 5.58% ± 0.04% | 8.06% ± 0.04% | 26.58% ± 0.15% | 38.94 ± 0.54 ms |
+| **TrOCR (From Scratch, TF)** | 28,421,968 | 108.42 MB | 19.90% ± 0.43% | 22.65% ± 0.39% | 54.32% ± 0.77% | 45.23 ± 0.12 ms |
+| **TrOCR (Fine-Tuned Pretrained, TF)** *(Current Best)* | 28,421,968 | 108.42 MB | **3.13% ± 0.05%** | **4.68% ± 0.05%** | **15.22% ± 0.21%** | 46.23 ± 0.21 ms |
 | **Enhanced Model** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
 
 *(Checkpoints download link: [https://drive.google.com/drive/folders/1j2_Srpt8YO5cVlNnt_HKsV_smjm1No5f?usp=drive_link])*
@@ -50,8 +51,20 @@ python src/train_crnn.py --seed 42 --hidden_size 256 --lr 1e-3 --epochs 20 --eva
 python src/train_crnn.py --seed 123 --hidden_size 256 --lr 1e-3 --epochs 20 --eval_test
 python src/train_crnn.py --seed 2026 --hidden_size 256 --lr 1e-3 --epochs 20 --eval_test
 
-# Modern Model (TrOCR)
-python src/train.py --config configs/trocr.yaml --seed 42
+# Modern Model (TrOCR in TensorFlow - 3 Seeds)
+# Pretrained Fine-Tuning:
+python src/train_trocr.py --mode pretrained --seed 42 --epochs 15 --eval_test
+python src/train_trocr.py --mode pretrained --seed 123 --epochs 15 --eval_test
+python src/train_trocr.py --mode pretrained --seed 2026 --epochs 15 --eval_test
+
+# From Scratch (Pretrained vs. Scratch Study):
+python src/train_trocr.py --mode scratch --seed 42 --epochs 25 --eval_test
+python src/train_trocr.py --mode scratch --seed 123 --epochs 25 --eval_test
+python src/train_trocr.py --mode scratch --seed 2026 --epochs 25 --eval_test
+
+# Or using unified dispatcher:
+python src/train.py --config configs/trocr_pretrained.yaml --seed 42
+python src/train.py --config configs/trocr_scratch.yaml --seed 42
 
 # Advanced Model
 python src/train.py --config configs/advanced.yaml --seed 42
@@ -72,7 +85,8 @@ All training and latency benchmarks were executed on Google Colab (NVIDIA Tesla 
 - Dataset Download & Charset Build: ~1–2 minutes
 - SimpleCNNBaseline (15 epochs): ~2.3 minutes (138.80 ± 2.41 s) per seed | Inference: 1.98 ± 0.08 ms/sample
 - CRNN BiLSTM-256 (20 epochs): ~26.5 minutes (1588.88 ± 15.54 s) per seed | Inference: 4.04 ± 0.11 ms/sample
-- TrOCR Fine-Tuning: ~20–30 minutes per seed (to be updated upon completion)
+- TrOCR Fine-Tuning (15 epochs): ~30.8 minutes (1,851.92 ± 14.81 s) per seed | Inference: 46.23 ± 0.21 ms/sample
+- TrOCR From Scratch (25 epochs): ~44.8 minutes (2,686.63 ± 22.59 s) per seed | Inference: 45.23 ± 0.12 ms/sample
 
 ## 9. Checkpoints & Credits
 - Dataset: Teklia/IAM-line hosted on Hugging Face Hub, derived from the IAM Handwriting Database (U.-V. Marti and H. Bunke, The IAM-database: an English sentence database for offline handwriting recognition, IJDAR 2002).

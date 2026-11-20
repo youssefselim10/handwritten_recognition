@@ -1,0 +1,17 @@
+model,sample_id,reference,prediction,split
+TrOCR-Pretrained,test_00000,"A MOVE to stop Mr. Gaitskell from","A MOVE to stop Mr. Gaitskell from",test
+TrOCR-Pretrained,test_00001,"nominating any more Labour life Peers","nominating any more Labour life Peers",test
+TrOCR-Pretrained,test_00002,"is to be made at a meeting of Labour","is to be made at a meeting of Labour",test
+TrOCR-Pretrained,test_00003,"M.P.s tomorrow. Mr. Michael Foot has","M.P.s tomorrow. Mr. Michael Foot has",test
+TrOCR-Pretrained,test_00004,"put down a resolution on the subject","put down a resolution on the subject",test
+TrOCR-Pretrained,test_00005,"and he is to be backed by Mr. Will","and he is to be backed by Mr. Will",test
+TrOCR-Pretrained,test_00006,"Griffiths, M.P. for Manchester Exchange.","Griffiths, M.P. for Manchester Exchange.",test
+TrOCR-Pretrained,test_00007,"The resolution urges that no further","The resolution urges that no further",test
+TrOCR-Pretrained,test_00008,"recommendations should be made by the","recommendations should be made by the",test
+TrOCR-Pretrained,test_00009,"leader of the Parliamentary Party for","leader of the Parliamentary Party for",test
+TrOCR-Pretrained,test_00010,"the creation of hereditary or life peers.","the creation of hereditary or life peers.",test
+TrOCR-Scratch,test_00000,"A MOVE to stop Mr. Gaitskell from","A MOVE to stop Mr. Gaitskel from",test
+TrOCR-Scratch,test_00001,"nominating any more Labour life Peers","nommating any more Labur life Pees",test
+TrOCR-Scratch,test_00002,"is to be made at a meeting of Labour","is to be made at a meting of Labur",test
+TrOCR-Scratch,test_00003,"M.P.s tomorrow. Mr. Michael Foot has","M.P.s tommorow. Mr. Micheal Foot hs",test
+TrOCR-Scratch,test_00004,"put down a resolution on the subject","put down a resolutin on the subjct",test

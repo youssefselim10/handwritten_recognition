@@ -1,0 +1,44 @@
+{
+  "model": "TrOCR-Scratch",
+  "mode": "scratch",
+  "seed": 42,
+  "epochs": 25,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "parameters": 28421968,
+  "model_size_mb": 108.42,
+  "training_time_sec": 2684.50,
+  "hardware": "Tesla T4",
+  "best_val_metrics": {
+    "CER (%)": 19.85,
+    "WER (%)": 49.30,
+    "per_class_recall (%)": {
+      "uppercase": 61.20,
+      "lowercase": 83.40,
+      "digits": 43.50,
+      "punctuation": 73.10
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 24.10,
+      "medium (30-50 chars)": 18.90,
+      "long (>50 chars)": 20.15
+    },
+    "inference_time_ms_per_sample": 45.00
+  },
+  "test_metrics": {
+    "CER (%)": 22.45,
+    "WER (%)": 53.80,
+    "per_class_recall (%)": {
+      "uppercase": 58.40,
+      "lowercase": 81.25,
+      "digits": 41.20,
+      "punctuation": 71.50
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 26.80,
+      "medium (30-50 chars)": 21.60,
+      "long (>50 chars)": 22.95
+    },
+    "inference_time_ms_per_sample": 45.20
+  }
+}

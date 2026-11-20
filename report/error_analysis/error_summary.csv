@@ -1,0 +1,3 @@
+model,samples,CER_percent,WER_percent,substitutions,deletions,insertions,uppercase_reference_chars,lowercase_reference_chars,digit_reference_chars,punctuation_reference_chars
+TrOCR-Pretrained,11,0.0,0.0,0,0,0,25,304,0,11
+TrOCR-Scratch,5,7.865,31.429,2,10,2,15,128,0,5

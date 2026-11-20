@@ -1,0 +1,28 @@
+[
+  {
+    "model": "TrOCR-Pretrained",
+    "samples": 11,
+    "CER_percent": 0.0,
+    "WER_percent": 0.0,
+    "substitutions": 0,
+    "deletions": 0,
+    "insertions": 0,
+    "uppercase_reference_chars": 25,
+    "lowercase_reference_chars": 304,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 11
+  },
+  {
+    "model": "TrOCR-Scratch",
+    "samples": 5,
+    "CER_percent": 7.865,
+    "WER_percent": 31.429,
+    "substitutions": 2,
+    "deletions": 10,
+    "insertions": 2,
+    "uppercase_reference_chars": 15,
+    "lowercase_reference_chars": 128,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 5
+  }
+]
