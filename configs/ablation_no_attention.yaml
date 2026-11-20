@@ -1,0 +1,11 @@
+# Ablation 1: Advanced Model without Custom Attention Layer
+model_name: "Enhanced-ResNet-BiLSTM-Attention"
+framework: "TensorFlow"
+seed: 42
+ablation: "no_attention"
+
+architecture:
+  use_attention: false
+  use_bilstm: true
+  use_beam_search: true
+  use_augmentation: true

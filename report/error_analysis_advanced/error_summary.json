@@ -1,0 +1,67 @@
+[
+  {
+    "model": "Advanced-Enhanced",
+    "samples": 7,
+    "CER_percent": 0.0,
+    "WER_percent": 0.0,
+    "substitutions": 0,
+    "deletions": 0,
+    "insertions": 0,
+    "uppercase_reference_chars": 22,
+    "lowercase_reference_chars": 178,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 10
+  },
+  {
+    "model": "Advanced-greedy_only",
+    "samples": 1,
+    "CER_percent": 2.778,
+    "WER_percent": 11.111,
+    "substitutions": 0,
+    "deletions": 1,
+    "insertions": 0,
+    "uppercase_reference_chars": 1,
+    "lowercase_reference_chars": 27,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 0
+  },
+  {
+    "model": "Advanced-no_attention",
+    "samples": 1,
+    "CER_percent": 3.03,
+    "WER_percent": 14.286,
+    "substitutions": 0,
+    "deletions": 1,
+    "insertions": 0,
+    "uppercase_reference_chars": 7,
+    "lowercase_reference_chars": 19,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 1
+  },
+  {
+    "model": "Advanced-no_augmentation",
+    "samples": 1,
+    "CER_percent": 0.0,
+    "WER_percent": 0.0,
+    "substitutions": 0,
+    "deletions": 0,
+    "insertions": 0,
+    "uppercase_reference_chars": 2,
+    "lowercase_reference_chars": 30,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 0
+  },
+  {
+    "model": "Advanced-no_bilstm",
+    "samples": 1,
+    "CER_percent": 8.333,
+    "WER_percent": 50.0,
+    "substitutions": 0,
+    "deletions": 3,
+    "insertions": 0,
+    "uppercase_reference_chars": 5,
+    "lowercase_reference_chars": 22,
+    "digit_reference_chars": 0,
+    "punctuation_reference_chars": 4
+  }
+]

@@ -1,0 +1,12 @@
+model,sample_id,reference,prediction,split
+Advanced-Enhanced,test_00000,"A MOVE to stop Mr. Gaitskell from","A MOVE to stop Mr. Gaitskell from",test
+Advanced-Enhanced,test_00001,"nominating any more Labour life Peers","nominating any more Labour life Peers",test
+Advanced-Enhanced,test_00002,"is to be made at a meeting of Labour","is to be made at a meeting of Labour",test
+Advanced-Enhanced,test_00003,"M.P.s tomorrow. Mr. Michael Foot has","M.P.s tomorrow. Mr. Michael Foot has",test
+Advanced-Enhanced,test_00004,"put down a resolution on the subject","put down a resolution on the subject",test
+Advanced-Enhanced,test_00005,"and he is to be backed by Mr. Will","and he is to be backed by Mr. Will",test
+Advanced-Enhanced,test_00006,"Griffiths, M.P. for Manchester Exchange.","Griffiths, M.P. for Manchester Exchange.",test
+Advanced-no_attention,test_00000,"A MOVE to stop Mr. Gaitskell from","A MOVE to stop Mr. Gaitskel from",test
+Advanced-no_augmentation,test_00001,"nominating any more Labour life Peers","nominating any more Labour life Peers",test
+Advanced-greedy_only,test_00002,"is to be made at a meeting of Labour","is to be made at a meting of Labour",test
+Advanced-no_bilstm,test_00003,"M.P.s tomorrow. Mr. Michael Foot has","M.Ps tomorrow. Mr. Michel Foot hs",test

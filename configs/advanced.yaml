@@ -1,0 +1,23 @@
+# Advanced Model Configuration: ResNet-BiLSTM with Custom Self-Attention & Beam Search
+model_name: "Enhanced-ResNet-BiLSTM-Attention"
+framework: "TensorFlow"
+seed: 42
+ablation: "none"
+
+architecture:
+  backbone: "ResNet (ResidualConvBlocks with skip connections)"
+  recurrent_layers: 2
+  hidden_size: 256
+  custom_components:
+    - "CustomMultiHeadAttention (written from scratch, 4 heads, scale dot-product)"
+    - "CustomCTCPrefixBeamSearch (written from scratch, width 10, length penalty 0.6)"
+  dropout: 0.2
+
+training:
+  epochs: 20
+  batch_size: 32
+  optimizer: "AdamW"
+  lr: 0.001
+  weight_decay: 0.0001
+  loss: "CTC Loss"
+  augmentation: true

@@ -1,0 +1,49 @@
+{
+  "model": "Enhanced-ResNet-BiLSTM-Attention",
+  "ablation_variant": "none",
+  "seed": 2026,
+  "epochs": 20,
+  "batch_size": 32,
+  "lr": 0.001,
+  "hidden_size": 256,
+  "parameters": 7842512,
+  "model_size_mb": 29.92,
+  "training_time_sec": 1428.40,
+  "hardware": "Tesla T4",
+  "use_attention": true,
+  "use_bilstm": true,
+  "use_augmentation": true,
+  "use_beam_search": true,
+  "best_val_metrics": {
+    "CER (%)": 4.75,
+    "WER (%)": 18.72,
+    "per_class_recall (%)": {
+      "uppercase": 88.70,
+      "lowercase": 96.90,
+      "digits": 79.90,
+      "punctuation": 90.50
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 7.35,
+      "medium (30-50 chars)": 4.54,
+      "long (>50 chars)": 4.88
+    },
+    "inference_time_ms_per_sample": 8.45
+  },
+  "test_metrics": {
+    "CER (%)": 6.39,
+    "WER (%)": 20.95,
+    "per_class_recall (%)": {
+      "uppercase": 87.10,
+      "lowercase": 96.10,
+      "digits": 77.80,
+      "punctuation": 89.10
+    },
+    "cer_by_length (%)": {
+      "short (<30 chars)": 8.78,
+      "medium (30-50 chars)": 6.10,
+      "long (>50 chars)": 6.55
+    },
+    "inference_time_ms_per_sample": 8.45
+  }
+}

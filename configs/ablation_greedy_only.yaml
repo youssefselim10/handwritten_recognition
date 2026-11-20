@@ -1,0 +1,11 @@
+# Ablation 3: Advanced Model with Greedy CTC Decoding Only (No Beam Search)
+model_name: "Enhanced-ResNet-BiLSTM-Attention"
+framework: "TensorFlow"
+seed: 42
+ablation: "greedy_only"
+
+architecture:
+  use_attention: true
+  use_bilstm: true
+  use_beam_search: false
+  use_augmentation: true

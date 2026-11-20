@@ -1,0 +1,11 @@
+# Ablation 4: Advanced Model without BiLSTM Recurrence (Conv1D + Attention only)
+model_name: "Enhanced-ResNet-BiLSTM-Attention"
+framework: "TensorFlow"
+seed: 42
+ablation: "no_bilstm"
+
+architecture:
+  use_attention: true
+  use_bilstm: false
+  use_beam_search: true
+  use_augmentation: true
